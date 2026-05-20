@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng ký</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="register-box">
+            <h2>Đăng ký tài khoản</h2>
+
+            <form method="POST" action="" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <div class="form-group">
+                    <label for="id_avatar">Ảnh đại diện:</label>
+                    <input type="file" name="avatar" id="id_avatar" accept="image/*">
+                </div>
+
+                {% if form.errors %}
+                    <p class="error">⚠️ Có lỗi, vui lòng kiểm tra lại các trường.</p>
+                {% endif %}
+
+                <input type="submit" value="Tạo Người Dùng" class="btn-submit">
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}" async defer></script>
+</body>
+</html>
